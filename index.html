@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makeup Enquiry Form</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f8f4fb;padding:25px 15px;color:#33263c}
+.container{max-width:520px;margin:auto;background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 35px rgba(50,20,60,.08)}
+.header{background:linear-gradient(135deg,#7048d9,#b47acb);color:white;padding:35px 25px;text-align:center}
+.header h1{font-size:27px;margin-bottom:8px}
+.header p{font-size:13px;opacity:.9}
+.form{padding:25px}
+.section-title{font-size:16px;color:#7048d9;font-weight:600;margin:20px 0 15px}
+.field{margin-bottom:17px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e5ddea;border-radius:9px;outline:none;font-size:14px;background:#fff;color:#33263c}
+input:focus,select:focus,textarea:focus{border-color:#9166df}
+textarea{resize:vertical;min-height:90px}
+.radio-group{display:flex;flex-wrap:wrap;gap:9px}
+.radio-option{display:flex;align-items:center;gap:6px;border:1px solid #e5ddea;padding:10px 12px;border-radius:8px;font-size:12px;cursor:pointer}
+.radio-option input{width:auto;accent-color:#7048d9}
+.submit-btn{width:100%;border:none;background:#7048d9;color:white;padding:15px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+.submit-btn:hover{background:#5934b5}
+.submit-btn:disabled{opacity:.65;cursor:not-allowed}
+.status{display:none;margin-top:14px;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
+.status.success{display:block;background:#ecfdf3;color:#176b3a}
+.status.error{display:block;background:#fff0f0;color:#a32626}
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(35,20,45,.55);z-index:999;align-items:center;justify-content:center;padding:20px}
+.popup-overlay.show{display:flex}
+.popup-box{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:30px 24px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.2);animation:popupIn .22s ease-out}
+.popup-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:50%;background:#ecfdf3;color:#168447;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.popup-box h2{font-size:20px;color:#33263c;margin-bottom:9px}
+.popup-box p{font-size:14px;line-height:1.6;color:#716778;margin-bottom:20px}
+.popup-close{width:100%;border:0;background:#7048d9;color:#fff;padding:13px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer}
+@keyframes popupIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.footer{text-align:center;font-size:11px;color:#999;padding:0 20px 22px}
+@media(max-width:400px){.header h1{font-size:23px}.form{padding:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Makeup Enquiry</h1>
+    <p>Let's make your special day beautiful!</p>
+  </div>
+
+  <form class="form" id="enquiryForm">
+    <div class="section-title">01. Personal Details</div>
+    <div class="field">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+    </div>
+    <div class="field">
+      <label for="phone">WhatsApp Number *</label>
+      <input type="tel" id="phone" placeholder="Enter your number" pattern="[0-9+\-\s]{10,15}" required>
+    </div>
+
+    <div class="section-title">02. Event Details</div>
+    <div class="field">
+      <label for="event">Event Type *</label>
+      <select id="event" required>
+        <option value="">Select event</option>
+        <option>Bridal Makeup</option><option>Reception</option><option>Engagement</option>
+        <option>Pre-Wedding</option><option>Party Makeup</option><option>Baby Shower</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="date">Event Date *</label>
+      <input type="date" id="date" required>
+    </div>
+    <div class="field">
+      <label for="location">Event Location *</label>
+      <input type="text" id="location" placeholder="Enter event location" required>
+    </div>
+
+    <div class="section-title">03. Makeup Preferences</div>
+    <div class="field">
+      <label>Makeup Service *</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="service" value="HD Makeup" required>HD Makeup</label>
+        <label class="radio-option"><input type="radio" name="service" value="Airbrush Makeup">Airbrush</label>
+        <label class="radio-option"><input type="radio" name="service" value="Traditional Makeup">Traditional</label>
+        <label class="radio-option"><input type="radio" name="service" value="Not Sure">Not Sure</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="style">Preferred Makeup Style</label>
+      <select id="style">
+        <option value="">Select style</option><option>Natural Look</option><option>Soft Glam</option>
+        <option>Traditional Look</option><option>Bold Glam</option><option>Not Sure</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="message">Additional Requirements</label>
+      <textarea id="message" placeholder="Tell us about your requirements..."></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">Submit Enquiry</button>
+    <div class="status" id="statusMessage" role="status" aria-live="polite"></div>
+  </form>
+  <div class="footer">We will get back to you soon!</div>
+</div>
+
+<div class="popup-overlay" id="popupOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+  <div class="popup-box">
+    <div class="popup-icon" id="popupIcon">✓</div>
+    <h2 id="popupTitle">Enquiry Submitted!</h2>
+    <p id="popupText">Thank you! Your enquiry has been sent. The makeup artist will contact you soon.</p>
+    <button type="button" class="popup-close" id="popupClose">Okay</button>
+  </div>
+</div>
+
+<script>
+// 1) Paste your deployed Google Apps Script Web App URL here.
+const GOOGLE_SCRIPT_URL ="https://script.google.com/macros/s/AKfycbyr55jaBA4tl70chl7I-IciNpM_Ee312UF6GdzEmdOnZOqR4tiNS3-DdyMA0dDJLxU/exec";
+
+const form = document.getElementById("enquiryForm");
+const submitBtn = document.getElementById("submitBtn");
+const statusMessage = document.getElementById("statusMessage");
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split("T")[0];
+dateInput.min = localToday;
+
+function showPopup(message, type) {
+  const overlay = document.getElementById("popupOverlay");
+  const icon = document.getElementById("popupIcon");
+  document.getElementById("popupTitle").textContent = type === "success" ? "Enquiry Submitted!" : "Unable to Submit";
+  document.getElementById("popupText").textContent = message;
+  icon.textContent = type === "success" ? "✓" : "!";
+  icon.style.background = type === "success" ? "#ecfdf3" : "#fff0f0";
+  icon.style.color = type === "success" ? "#168447" : "#a32626";
+  overlay.classList.add("show");
+}
+
+function closePopup() {
+  document.getElementById("popupOverlay").classList.remove("show");
+}
+
+document.getElementById("popupClose").addEventListener("click", closePopup);
+document.getElementById("popupOverlay").addEventListener("click", function(event) {
+  if (event.target === this) closePopup();
+});
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  if (GOOGLE_SCRIPT_URL === "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
+    showPopup("Setup required: add your Google Apps Script Web App URL in this file before publishing.", "error");
+    return;
+  }
+
+  const selectedService = document.querySelector('input[name="service"]:checked');
+  if (!selectedService) {
+    showPopup("Please select a makeup service.", "error");
+    return;
+  }
+
+  const data = {
+    name: document.getElementById("name").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    event: document.getElementById("event").value,
+    date: dateInput.value,
+    location: document.getElementById("location").value.trim(),
+    service: selectedService.value,
+    style: document.getElementById("style").value,
+    message: document.getElementById("message").value.trim()
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+
+  try {
+    // text/plain avoids a CORS preflight. Apps Script receives the JSON in doPost().
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    });
+
+    showPopup("Thank you! Your enquiry has been sent. The makeup artist will contact you soon.", "success");
+    form.reset();
+    dateInput.min = localToday;
+  } catch (error) {
+    showPopup("We couldn't submit your enquiry to the sheet. Please check your internet connection and try again.", "error");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Enquiry";
+  }
+});
+</script>
+</body>
+</html>
